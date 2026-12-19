@@ -1,5 +1,9 @@
 # Subscription Auditor
 
-Find and kill subscriptions bleeding your account. By Shimran Alam. Tested and working, play link in the apps catalog: https://github.com/shimrana00-ux/infernoxbt1
+Find the subscriptions quietly bleeding your account, track renewals, and kill the ones you no longer use.
+
+By Shimran Alam.
+
+![Subscription Auditor demo](demo.svg)
 
 MIT License.
