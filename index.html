@@ -1,22 +1,264 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11140f"><meta name="description" content="A private, free subscription tracker. See recurring costs, renewal dates, and annual spend. Your data stays in your browser."><meta property="og:title" content="Subscription Auditor — Find the quiet leaks"><meta property="og:description" content="Track recurring payments and take control of your subscriptions. Free, private, browser-native."><title>Subscription Auditor — Find the quiet leaks</title><style>
-:root{color-scheme:dark;--bg:#11140f;--paper:#e9e7dc;--muted:#9b9d90;--line:#ffffff20;--lime:#c6ef6a;--red:#ff806d;--panel:#1b2019}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 12%,#c6ef6a12,transparent 35%),var(--bg);color:var(--paper);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}.shell{width:min(1180px,100% - 40px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-size:11px;letter-spacing:.2em;font-weight:850;color:var(--lime)}.privacy{font-size:11px;color:var(--muted)}main{padding:50px 0}.intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:34px}.eyebrow{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.intro h1{font-size:clamp(38px,7vw,76px);line-height:.94;letter-spacing:-.065em;margin:10px 0 12px;max-width:760px}.intro p{color:var(--muted);margin:0;max-width:550px}.button{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#ffffff08;color:var(--paper);cursor:pointer}.button:hover{border-color:var(--lime)}.primary{background:var(--lime);border-color:var(--lime);color:#17200b;font-weight:800}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0}.stat{background:#171b15;padding:22px}.stat label{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.stat strong{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;display:block;margin-top:6px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:40px 0 14px}.sectionhead h2{font-size:20px;letter-spacing:-.03em;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input,.tools select,.field input,.field select{background:#171b15;color:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-width:0}.tablewrap{overflow:auto;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:13px 10px}td{padding:16px 10px;border-top:1px solid #ffffff12}td strong{display:block}.sub{font-size:11px;color:var(--muted)}.amount{font-variant-numeric:tabular-nums;font-weight:750}.tag{display:inline-block;padding:4px 8px;border:1px solid #ffffff24;border-radius:30px;color:#c8c9bf;font-size:10px}.rowactions{display:flex;gap:6px}.tiny{font-size:11px;padding:7px 9px}.empty{padding:54px 20px;text-align:center;color:var(--muted);border:1px dashed #ffffff28}.empty h3{color:var(--paper);font-size:20px;margin:0 0 8px}.modal{display:none;position:fixed;inset:0;background:#080a08d9;backdrop-filter:blur(9px);padding:20px;place-items:center;z-index:5}.modal.show{display:grid}.dialog{width:min(100%,540px);background:#1a2018;border:1px solid #ffffff2c;padding:28px;border-radius:16px;box-shadow:0 25px 90px #0009}.dialog h2{margin:0 0 6px;font-size:27px;letter-spacing:-.04em}.dialog p{color:var(--muted);margin:0 0 22px;font-size:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%}.dialogactions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.notice{font-size:11px;color:var(--muted);margin-top:20px}.foot{border-top:1px solid var(--line);padding:18px 0 30px;color:#777c70;font-size:11px;display:flex;justify-content:space-between;gap:10px}@media(max-width:650px){.intro{grid-template-columns:1fr}.intro .button{justify-self:start}.stats{grid-template-columns:1fr}.stat{padding:16px}.sectionhead{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.shell{width:min(100% - 28px,1180px)}main{padding:34px 0}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body><div class="shell"><header><div class="brand">INDEPENDENT TOOLS / MONEY SYSTEMS</div><div class="privacy">PRIVATE BY DESIGN · LOCAL STORAGE ONLY</div></header><main><section class="intro"><div><div class="eyebrow">Recurring spend, made visible</div><h1>Find the quiet leaks.</h1><p>A clear view of what renews, what it costs, and what deserves to stay. No account, no bank connection, no data leaving this browser.</p></div><button class="button primary" id="addTop">+ Add subscription</button></section><section class="stats"><div class="stat"><label>Monthly equivalent</label><strong id="monthly">$0.00</strong><small>All active recurring costs normalized to a month</small></div><div class="stat"><label>Annual commitment</label><strong id="annual">$0.00</strong><small>Projected spend over 12 months</small></div><div class="stat"><label>Active subscriptions</label><strong id="count">0</strong><small id="next">No renewal dates yet</small></div></section><div class="sectionhead"><h2>Your subscriptions</h2><div class="tools"><input id="search" type="search" placeholder="Search services…" aria-label="Search subscriptions"><select id="filter" aria-label="Filter subscriptions"><option value="all">All statuses</option><option value="active">Active</option><option value="cancelled">Cancelled</option></select><select id="sort" aria-label="Sort subscriptions"><option value="renewal">Next renewal</option><option value="cost">Highest cost</option><option value="name">Name A–Z</option></select></div></div><div id="list"></div><p class="notice">Estimates are based on the prices and billing cycles you enter. This tool does not connect to your bank or verify actual charges. Your records are stored in this browser's local storage; clearing browser data may erase them. Export a backup regularly.</p></main><footer class="foot"><span>SUBSCRIPTION AUDITOR · FREE · NO ACCOUNT REQUIRED</span><span><button class="button tiny" id="export">Export backup</button> <button class="button tiny" id="import">Import backup</button> <button class="button tiny" id="clear">Clear all data</button></span></footer></div>
-<div class="modal" id="modal"><form class="dialog" id="form"><h2 id="formtitle">Add a subscription</h2><p>Enter the details from your bill or account page.</p><div class="formgrid"><div class="field full"><label for="name">Service name</label><input id="name" required maxlength="70" placeholder="e.g. Streaming service"></div><div class="field"><label for="price">Price</label><input id="price" type="number" min="0.01" step="0.01" required placeholder="12.99"></div><div class="field"><label for="cycle">Billing cycle</label><select id="cycle"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="yearly">Yearly</option><option value="quarterly">Quarterly</option></select></div><div class="field"><label for="renewal">Next renewal date</label><input id="renewal" type="date" required></div><div class="field"><label for="category">Category</label><select id="category"><option>Entertainment</option><option>Software</option><option>Shopping</option><option>Fitness</option><option>Utilities</option><option>Education</option><option>Other</option></select></div><div class="field"><label for="status">Status</label><select id="status"><option value="active">Active</option><option value="cancelled">Cancelled</option></select></div><div class="field"><label for="notes">Notes (optional)</label><input id="notes" maxlength="120" placeholder="Plan, account, reminder…"></div></div><div class="dialogactions"><button class="button" type="button" id="close">Cancel</button><button class="button primary" type="submit">Save subscription</button></div></form></div><input id="file" type="file" accept="application/json" hidden>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Auditor — by Shimran Alam</title>
+<meta name="description" content="List every recurring charge, see the real monthly and yearly totals, and spot the ones worth cancelling.">
+<style>
+  :root{--ink:#1c2420;--bg:#eef1ea;--card:#ffffff;--line:#d5dcd0;--green:#1e6b4a;--warn:#9a3412;--warnbg:#fdf0e7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  h1{margin:0 0 .4rem;font-size:2.1rem;letter-spacing:-.02em}
+  .sub{color:#4c5a50;max-width:64ch;line-height:1.55;margin:0}
+  .totals{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0}
+  @media(max-width:640px){.totals{grid-template-columns:1fr}}
+  .total{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+  .total b{display:block;font-size:1.9rem;letter-spacing:-.02em}
+  .total span{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#66756a}
+  .grid{display:grid;grid-template-columns:320px 1fr;gap:1.25rem;align-items:start}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+  h2{margin:.1rem 0 .9rem;font-size:1.05rem}
+  label{display:block;font-size:.8rem;color:#4c5a50;margin:.75rem 0 .25rem}
+  input,select{width:100%;padding:.55rem .6rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:.5rem .8rem}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;width:100%;margin-top:1rem;padding:.65rem}
+  button.small{padding:.25rem .55rem;font-size:.85rem}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:#66756a;padding:.4rem .4rem;border-bottom:2px solid var(--line)}
+  td{padding:.55rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .flag{display:inline-block;background:var(--warnbg);color:var(--warn);border:1px solid #f0c9ae;border-radius:999px;padding:.05rem .55rem;font-size:.78rem;font-weight:600}
+  .catbar{display:grid;grid-template-columns:130px 1fr 90px;gap:.6rem;align-items:center;margin:.45rem 0;font-size:.92rem}
+  .bar{height:12px;background:#e3e9df;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green)}
+  .empty{color:#66756a;line-height:1.6}
+  .toolbar{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  footer{color:#66756a;font-size:.9rem;line-height:1.6;margin-top:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Subscription Auditor</h1>
+  <p class="sub">Write down every recurring charge and this page adds up what they really cost per month and per year, splits them by category, and flags the ones that look ripe for cancelling. Everything is stored only in your browser — nothing is sent anywhere. By Shimran Alam.</p>
+
+  <section class="totals" aria-label="Totals">
+    <div class="total"><span>Per month</span><b id="tMonth">$0</b></div>
+    <div class="total"><span>Per year</span><b id="tYear">$0</b></div>
+    <div class="total"><span>Active subscriptions</span><b id="tCount">0</b></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Add or edit a subscription">
+      <h2 id="formTitle">Add a subscription</h2>
+      <form id="subForm">
+        <label for="fName">Name</label>
+        <input id="fName" required maxlength="60" placeholder="e.g. Music streaming">
+        <div class="row2">
+          <div>
+            <label for="fCost">Cost ($)</label>
+            <input id="fCost" type="number" min="0" step="0.01" required placeholder="12.99">
+          </div>
+          <div>
+            <label for="fCycle">Billing cycle</label>
+            <select id="fCycle">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+        </div>
+        <label for="fCat">Category</label>
+        <select id="fCat">
+          <option>Streaming</option><option>Music</option><option>Software</option>
+          <option>Fitness</option><option>News</option><option>Gaming</option>
+          <option>Cloud storage</option><option>Food &amp; delivery</option><option>Other</option>
+        </select>
+        <label for="fUse">How often do you actually use it?</label>
+        <select id="fUse">
+          <option value="weekly">Every week</option>
+          <option value="monthly">A few times a month</option>
+          <option value="rarely">Rarely</option>
+          <option value="never">Basically never</option>
+        </select>
+        <label for="fRenew">Next renewal (optional)</label>
+        <input id="fRenew" type="date">
+        <button class="primary" type="submit" id="saveBtn">Add subscription</button>
+        <button type="button" id="cancelEdit" style="display:none;width:100%;margin-top:.5rem">Cancel editing</button>
+      </form>
+      <div class="toolbar">
+        <button type="button" id="sampleBtn">Load sample data</button>
+        <button type="button" id="clearBtn">Clear all</button>
+      </div>
+      <p class="empty" id="sampleNote" style="display:none">Sample data is loaded so you can see how the audit works. It is made up — clear it and enter your own.</p>
+    </section>
+
+    <div>
+      <section class="card" aria-label="Your subscriptions">
+        <h2>Your subscriptions</h2>
+        <div id="listBox"></div>
+      </section>
+      <section class="card" aria-label="Category breakdown" style="margin-top:1.25rem">
+        <h2>Where the money goes (per month)</h2>
+        <div id="catBox"><p class="empty">Add a subscription and the category split shows up here.</p></div>
+      </section>
+      <section class="card" aria-label="Cancel candidates" style="margin-top:1.25rem">
+        <h2>Cancel candidates</h2>
+        <div id="flagBox"><p class="empty">Anything you barely use, or that costs $25/month or more, gets flagged here with what cancelling would save per year.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>Your list lives in this browser's local storage on this device only. Clearing browser data erases it, and it does not sync between devices.</p>
+    <p>© 2026 Shimran Alam</p>
+  </footer>
+</div>
 <script>
-const $=id=>document.getElementById(id),KEY='subscription-auditor-v1';let items=[],editing=null;
-try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[]}catch{items=[]}
-const money=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:'USD'}).format(n||0),daily=()=>new Date().toISOString().slice(0,10),id=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-function monthly(x){let p=Number(x.price)||0;return p*({weekly:52/12,monthly:1,quarterly:1/3,yearly:1/12}[x.cycle]||1)}
-function annual(x){return monthly(x)*12}
-function persist(){localStorage.setItem(KEY,JSON.stringify(items));render()}
-function nextDate(s){if(!s)return Infinity;return new Date(s+'T00:00:00').getTime()}
-function fmtDate(s){if(!s)return 'Not set';return new Date(s+'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
-function render(){let active=items.filter(x=>x.status==='active'),m=active.reduce((s,x)=>s+monthly(x),0),a=m*12;$('monthly').textContent=money(m);$('annual').textContent=money(a);$('count').textContent=active.length;let upcoming=active.filter(x=>x.renewal).sort((a,b)=>nextDate(a.renewal)-nextDate(b.renewal))[0];$('next').textContent=upcoming?'Next: '+upcoming.name+' · '+fmtDate(upcoming.renewal):'No upcoming renewals';let q=$('search').value.toLowerCase(),f=$('filter').value,s=$('sort').value;let rows=items.filter(x=>(f==='all'||x.status===f)&&[x.name,x.category,x.notes].join(' ').toLowerCase().includes(q));rows.sort((a,b)=>s==='cost'?monthly(b)-monthly(a):s==='name'?a.name.localeCompare(b.name):nextDate(a.renewal)-nextDate(b.renewal));if(!rows.length){$('list').innerHTML='<div class="empty"><h3>'+(items.length?'No matching subscriptions':'Start with your first recurring bill')+'</h3><p>'+(items.length?'Try another search or filter.':'Add a service to see your real monthly and annual commitments.')+'</p>'+(items.length?'':'<button class="button primary" id="emptyAdd">+ Add subscription</button>')+'</div>';if($('emptyAdd'))$('emptyAdd').onclick=openAdd;return}let t=document.createElement('div');t.className='tablewrap';t.innerHTML='<table><thead><tr><th>Service</th><th>Category</th><th>Price / cycle</th><th>Monthly equiv.</th><th>Next renewal</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table>';let body=t.querySelector('tbody');for(let x of rows){let tr=document.createElement('tr');tr.innerHTML='<td><strong></strong><span class="sub"></span></td><td><span class="tag"></span></td><td class="amount"></td><td class="amount"></td><td></td><td></td><td><div class="rowactions"><button class="button tiny" data-edit="'+x.id+'">Edit</button><button class="button tiny" data-delete="'+x.id+'">Delete</button></div></td>';tr.children[0].children[0].textContent=x.name;tr.children[0].children[1].textContent=x.notes||'';tr.children[1].firstChild.textContent=x.category;tr.children[2].textContent=money(x.price)+' / '+x.cycle;tr.children[3].textContent=money(monthly(x));tr.children[4].textContent=fmtDate(x.renewal);tr.children[5].innerHTML='<span class="tag"></span>';tr.children[5].firstChild.textContent=x.status;body.append(tr)}$('list').replaceChildren(t);$('list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));$('list').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>remove(b.dataset.delete))}
-function openAdd(){editing=null;$('form').reset();$('formtitle').textContent='Add a subscription';$('renewal').value=daily();$('modal').classList.add('show');$('name').focus()}
-function edit(key){let x=items.find(x=>x.id===key);if(!x)return;editing=key;$('formtitle').textContent='Edit subscription';for(let k of ['name','price','cycle','renewal','category','status','notes'])$(k).value=x[k]??'';$('modal').classList.add('show')}
-function remove(key){let x=items.find(x=>x.id===key);if(x&&confirm('Delete '+x.name+' from this browser?')){items=items.filter(y=>y.id!==key);persist()}}
-$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||id(),name:$('name').value.trim(),price:Number($('price').value),cycle:$('cycle').value,renewal:$('renewal').value,category:$('category').value,status:$('status').value,notes:$('notes').value.trim()};if(!x.name||!Number.isFinite(x.price)||x.price<=0)return;let i=items.findIndex(y=>y.id===x.id);if(i>=0)items[i]=x;else items.push(x);$('modal').classList.remove('show');persist()};
-function exportData(){let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),subscriptions:items},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='subscription-auditor-backup.json';a.click();URL.revokeObjectURL(a.href)}
-$('addTop').onclick=openAdd;$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};['search','filter','sort'].forEach(k=>$(k).addEventListener('input',render));$('export').onclick=exportData;$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.subscriptions;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.price))))throw Error();if(confirm('Replace current subscriptions with '+arr.length+' imported records?')){items=arr.map(x=>({...x,id:x.id||id()}));persist()}}catch{alert('That file does not look like a valid Subscription Auditor backup.')}e.target.value=''};$('clear').onclick=()=>{if(confirm('Permanently clear all subscriptions saved in this browser?')){items=[];persist()}};render();
-</script></body></html>
+(function(){
+  "use strict";
+  var KEY="subscription-auditor-v1";
+  var HIGH_COST=25; // dollars per month
+  var subs=[];
+  var editingId=null;
+  var $=function(id){return document.getElementById(id)};
+
+  function load(){
+    try{ subs=JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ subs=[]; }
+    if(!Array.isArray(subs)) subs=[];
+  }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(subs)); }catch(e){} }
+  function monthly(s){
+    if(s.cycle==="yearly") return s.cost/12;
+    if(s.cycle==="weekly") return s.cost*52/12;
+    return s.cost;
+  }
+  function money(v){return "$"+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function flagReason(s){
+    var reasons=[];
+    if(s.use==="never") reasons.push("basically never used");
+    else if(s.use==="rarely") reasons.push("rarely used");
+    if(monthly(s)>=HIGH_COST) reasons.push("high cost ("+money(monthly(s))+"/mo)");
+    return reasons;
+  }
+
+  function render(){
+    var totalM=subs.reduce(function(a,s){return a+monthly(s)},0);
+    $("tMonth").textContent=money(totalM);
+    $("tYear").textContent=money(totalM*12);
+    $("tCount").textContent=subs.length;
+
+    if(!subs.length){
+      $("listBox").innerHTML='<p class="empty">Nothing here yet. Add your first subscription on the left, or load the sample data to see how it works.</p>';
+      $("catBox").innerHTML='<p class="empty">Add a subscription and the category split shows up here.</p>';
+      $("flagBox").innerHTML='<p class="empty">Anything you barely use, or that costs $25/month or more, gets flagged here with what cancelling would save per year.</p>';
+      return;
+    }
+
+    var sorted=subs.slice().sort(function(a,b){return monthly(b)-monthly(a)});
+    var rows=sorted.map(function(s){
+      var flags=flagReason(s);
+      return "<tr><td><strong>"+esc(s.name)+"</strong><br><small>"+esc(s.cat)+
+        (s.renew?" · renews "+esc(s.renew):"")+"</small>"+
+        (flags.length?' <span class="flag">cancel candidate</span>':"")+"</td>"+
+        "<td>"+money(s.cost)+"<br><small>"+esc(s.cycle)+"</small></td>"+
+        "<td>"+money(monthly(s))+"/mo<br><small>"+money(monthly(s)*12)+"/yr</small></td>"+
+        '<td><button class="small" data-edit="'+s.id+'">Edit</button> '+
+        '<button class="small" data-del="'+s.id+'">Delete</button></td></tr>';
+    }).join("");
+    $("listBox").innerHTML="<table><thead><tr><th>Name</th><th>Price</th><th>Real cost</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
+
+    var byCat={};
+    subs.forEach(function(s){byCat[s.cat]=(byCat[s.cat]||0)+monthly(s)});
+    var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
+    var max=byCat[cats[0]]||1;
+    $("catBox").innerHTML=cats.map(function(c){
+      return '<div class="catbar"><span>'+esc(c)+'</span><span class="bar"><i style="width:'+
+        Math.max(2,byCat[c]/max*100)+'%"></i></span><span>'+money(byCat[c])+'/mo</span></div>';
+    }).join("");
+
+    var flagged=sorted.filter(function(s){return flagReason(s).length});
+    if(!flagged.length){
+      $("flagBox").innerHTML='<p class="empty">Nothing flagged. Everything on the list is used regularly and under $25/month.</p>';
+    }else{
+      var saveYr=flagged.reduce(function(a,s){return a+monthly(s)*12},0);
+      $("flagBox").innerHTML="<ul>"+flagged.map(function(s){
+        return "<li><strong>"+esc(s.name)+"</strong> — "+flagReason(s).join(", ")+
+          ". Cancelling saves "+money(monthly(s)*12)+" a year.</li>";
+      }).join("")+"</ul><p>Cancelling all of these would save <strong>"+money(saveYr)+" a year</strong>.</p>";
+    }
+  }
+
+  function resetForm(){
+    editingId=null;
+    $("subForm").reset();
+    $("formTitle").textContent="Add a subscription";
+    $("saveBtn").textContent="Add subscription";
+    $("cancelEdit").style.display="none";
+  }
+
+  $("subForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var data={
+      name:$("fName").value.trim(),
+      cost:Math.max(0,parseFloat($("fCost").value)||0),
+      cycle:$("fCycle").value,
+      cat:$("fCat").value,
+      use:$("fUse").value,
+      renew:$("fRenew").value
+    };
+    if(!data.name) return;
+    if(editingId){
+      subs=subs.map(function(s){return s.id===editingId?Object.assign({id:s.id},data):s});
+    }else{
+      data.id=Date.now()+"-"+Math.floor(Math.random()*1e6);
+      subs.push(data);
+    }
+    save(); resetForm(); render();
+  });
+  $("cancelEdit").addEventListener("click",resetForm);
+
+  $("listBox").addEventListener("click",function(e){
+    var ed=e.target.getAttribute("data-edit"), del=e.target.getAttribute("data-del");
+    if(del){
+      subs=subs.filter(function(s){return s.id!==del});
+      if(editingId===del) resetForm();
+      save(); render();
+    }
+    if(ed){
+      var s=subs.filter(function(x){return x.id===ed})[0];
+      if(!s) return;
+      editingId=ed;
+      $("fName").value=s.name; $("fCost").value=s.cost; $("fCycle").value=s.cycle;
+      $("fCat").value=s.cat; $("fUse").value=s.use; $("fRenew").value=s.renew||"";
+      $("formTitle").textContent="Edit subscription";
+      $("saveBtn").textContent="Save changes";
+      $("cancelEdit").style.display="block";
+      $("fName").focus();
+    }
+  });
+
+  $("sampleBtn").addEventListener("click",function(){
+    subs=[
+      {id:"sample-1",name:"Sample: video streaming",cost:15.49,cycle:"monthly",cat:"Streaming",use:"weekly",renew:""},
+      {id:"sample-2",name:"Sample: music plan",cost:11.99,cycle:"monthly",cat:"Music",use:"weekly",renew:""},
+      {id:"sample-3",name:"Sample: gym membership",cost:49,cycle:"monthly",cat:"Fitness",use:"rarely",renew:""},
+      {id:"sample-4",name:"Sample: news site",cost:120,cycle:"yearly",cat:"News",use:"never",renew:""},
+      {id:"sample-5",name:"Sample: cloud storage",cost:2.99,cycle:"monthly",cat:"Cloud storage",use:"monthly",renew:""}
+    ];
+    save(); resetForm(); render();
+    $("sampleNote").style.display="block";
+  });
+  $("clearBtn").addEventListener("click",function(){
+    subs=[]; save(); resetForm(); render();
+    $("sampleNote").style.display="none";
+  });
+
+  load(); render();
+})();
+</script>
+</body>
+</html>
