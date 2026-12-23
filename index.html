@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subscription Auditor — by Shimran Alam</title>
+<title>Subscription Auditor | Eleanor Ridge</title>
 <meta name="description" content="List every recurring charge, see the real monthly and yearly totals, and spot the ones worth cancelling.">
 <style>
   :root{--ink:#1c2420;--bg:#eef1ea;--card:#ffffff;--line:#d5dcd0;--green:#1e6b4a;--warn:#9a3412;--warnbg:#fdf0e7}
@@ -63,7 +63,7 @@ body>*{animation:ppFloatIn .55s ease both}
 <body>
 <div class="wrap">
   <h1>Subscription Auditor</h1>
-  <p class="sub">Write down every recurring charge and this page adds up what they really cost per month and per year, splits them by category, and flags the ones that look ripe for cancelling. Everything is stored only in your browser — nothing is sent anywhere. By Shimran Alam.</p>
+  <p class="sub">Write down every recurring charge and this page adds up what they really cost per month and per year, splits them by category, and flags the ones that look ripe for cancelling. Everything is stored only in your browser — nothing is sent anywhere. An Eleanor Ridge utility.</p>
 
   <section class="totals" aria-label="Totals">
     <div class="total"><span>Per month</span><b id="tMonth">$0</b></div>
@@ -134,7 +134,7 @@ body>*{animation:ppFloatIn .55s ease both}
 
   <footer>
     <p>Your list lives in this browser's local storage on this device only. Clearing browser data erases it, and it does not sync between devices.</p>
-    <p>© 2026 Shimran Alam</p>
+    <p>© 2026 Eleanor Ridge</p>
   </footer>
 </div>
 <script>
@@ -149,6 +149,20 @@ body>*{animation:ppFloatIn .55s ease both}
   function load(){
     try{ subs=JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ subs=[]; }
     if(!Array.isArray(subs)) subs=[];
+    // Validate browser storage before it reaches the UI.
+    subs=subs.filter(function(s){return s && typeof s==="object" && !Array.isArray(s);}).map(function(s,i){
+      var cost=Number(s.cost);
+      var cats=["Streaming","Music","Software","Fitness","News","Gaming","Cloud storage","Food & delivery","Other"];
+      return {
+        id:typeof s.id==="string" && /^[a-zA-Z0-9_-]{1,80}$/.test(s.id)?s.id:"restored-"+i,
+        name:typeof s.name==="string"?s.name.trim().slice(0,60):"",
+        cost:Number.isFinite(cost)?Math.min(Math.max(cost,0),100000000):0,
+        cycle:["monthly","yearly","weekly"].indexOf(s.cycle)>=0?s.cycle:"monthly",
+        cat:cats.indexOf(s.cat)>=0?s.cat:"Other",
+        use:["weekly","monthly","rarely","never"].indexOf(s.use)>=0?s.use:"monthly",
+        renew:typeof s.renew==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s.renew)?s.renew:""
+      };
+    }).filter(function(s){return s.name.length>0;});
   }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(subs)); }catch(e){} }
   function monthly(s){
@@ -187,8 +201,8 @@ body>*{animation:ppFloatIn .55s ease both}
         (flags.length?' <span class="flag">cancel candidate</span>':"")+"</td>"+
         "<td>"+money(s.cost)+"<br><small>"+esc(s.cycle)+"</small></td>"+
         "<td>"+money(monthly(s))+"/mo<br><small>"+money(monthly(s)*12)+"/yr</small></td>"+
-        '<td><button class="small" data-edit="'+s.id+'">Edit</button> '+
-        '<button class="small" data-del="'+s.id+'">Delete</button></td></tr>';
+        '<td><button class="small" data-edit="'+esc(s.id)+'">Edit</button> '+
+        '<button class="small" data-del="'+esc(s.id)+'">Delete</button></td></tr>';
     }).join("");
     $("listBox").innerHTML="<table><thead><tr><th>Name</th><th>Price</th><th>Real cost</th><th></th></tr></thead><tbody>"+rows+"</tbody></table>";
 
